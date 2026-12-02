@@ -10,4 +10,5 @@ set -a
 set +a
 : "${BENCH_HOST:?set BENCH_HOST in bench.env}" "${AGENT_EYES:?set AGENT_EYES in bench.env}"
 export AGENT_EYES_SESSION_DIR=$D/sess
+BENCH_ZOOM=${BENCH_ZOOM:-1}  # camera zoom for sessions the scripts start (1 to 8)
 SC=$AGENT_EYES/session-call

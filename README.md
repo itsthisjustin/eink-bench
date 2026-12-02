@@ -12,6 +12,7 @@ Copy `bench.env.example` to `bench.env` and fill it in. `bench.env` is gitignore
 - `BENCH_HOST`: SSH login for the bench host (`user@host`).
 - `AGENT_EYES`: local checkout of [agent-eyes](https://github.com/itsthisjustin/agent-eyes). Install it on the bench host too (see its README).
 - `CROSSPOINT`: local CrossPoint checkout; the flash scripts take firmware from its `.pio/build`.
+- `BENCH_ZOOM`: camera zoom (1 to 8) for the sessions the scripts start. Default 1.
 
 Shell scripts load it through `env.sh`, Python scripts through `benchenv.py`. The
 agent-eyes session and all photos go in `sess/` (also gitignored).
@@ -25,6 +26,7 @@ agent-eyes session and all photos go in `sess/` (also gitignored).
 
 - `fbshot_x4.py out.png`: X4 Pro / X4C framebuffer (800x480, 1 bpp) as an upright PNG.
 - `fbshot.py out.png`: Metalio Plus framebuffer (1216x684).
+- `film.sh name COMMAND [seconds]`: film a transition in motion mode (1080p, 30 fps) to `sess/<name>/`.
 - `eye.py`: single agent-eyes request (serial plus a frame).
 
 ## Test sequences

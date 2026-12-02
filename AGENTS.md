@@ -23,10 +23,10 @@ fooling yourself.
 - Start one session and keep it for the whole run. Opening the serial port can reset some devices.
   ```sh
   . ./env.sh    # from this folder: loads bench.env, sets SC and AGENT_EYES_SESSION_DIR=sess
-  $SC start ssh -T "$BENCH_HOST" "~/agent-eyes/agent-eyes --read-time 1 session"
+  $SC start ssh -T "$BENCH_HOST" "~/agent-eyes/agent-eyes --zoom $BENCH_ZOOM --read-time 1 session"
   $SC send "CMD:KEY NEXT" --read-time 3   # JSON: serial text the command produced
-  $SC frame -o sess/shot.jpg              # camera photo
-  $SC record "CMD:KEY BACK" --duration 3 --scale 0.4 -o sess/film   # 30 fps film
+  $SC frame -o sess/shot.jpg              # full-resolution photo (detail mode)
+  ./film.sh back "CMD:KEY BACK" 3         # 30 fps film in motion mode -> sess/back/
   $SC stop
   ```
 - `"[Errno 6] Device not configured"` means the USB serial port went away. The device
@@ -38,6 +38,23 @@ fooling yourself.
   bench-only, so never leave it in a build that gets handed out.
 - If the camera reports a permission timeout, the user has to approve "Agent Eyes Camera"
   on the bench host's desktop. Ask them.
+
+## Camera settings
+
+agent-eyes has two camera modes, chosen per request with `--mode`:
+
+| Mode | Output | Use it for |
+|---|---|---|
+| `detail` (default) | Full resolution (3264x2448 on the IPEVO V4K), up to about 15 fps | Stills, especially small text such as a status bar |
+| `motion` | 1080p at 30 fps | Films of refreshes and transitions |
+
+- **Film in motion mode** (`film.sh` does this, or pass `--mode motion` to `$SC record`).
+  A detail-mode film gets about half the frames, which blurs flash timing and refresh length.
+- **Zoom** (`--zoom 1` to `8`) crops the centre of the frame. It is set when the session
+  starts, from `BENCH_ZOOM` in `bench.env` for the sessions the scripts start. Use the same
+  zoom for every shot you compare. If the device isn't centred under the camera, a high zoom
+  cuts off part of the screen, so check one frame first.
+- `record --scale` (default 0.5) shrinks film frames. Use `--scale 1` when the film needs every pixel.
 
 ## Rules
 
@@ -69,12 +86,12 @@ fooling yourself.
 ## Capturing evidence
 
 - **Camera photos** show what the panel really looks like, including gray levels and ghosting.
-  Resolution and framing can change between sessions (2448x3264 has been seen), so scale
-  crop boxes from the image size rather than hardcoding pixels.
+  Resolution depends on mode, zoom and rotation (2448x3264 in portrait detail mode at 1x),
+  so scale crop boxes from the image size rather than hardcoding pixels.
 - **`fbshot_x4.py`** dumps the framebuffer (800x480, 1 bpp, rotated 270 to portrait). It is
   pixel-exact, which makes it good for font comparisons. It only holds the black-and-white
   plane, so it can't show anti-aliased grays or ghosts. Use photos for those.
-- **Films** (`$SC record`) show transitions frame by frame. `turn.py` builds a contact sheet.
+- **Films** (`film.sh`) show transitions frame by frame. `turn.py` builds a contact sheet.
   Brightness of the screen region per frame shows a flash as a sharp dip.
 - To compare two builds, apply the same contrast stretch to both photos. Per-image
   auto-contrast exaggerates or hides residue.
