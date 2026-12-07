@@ -45,3 +45,6 @@ agent-eyes session and all photos go in `sess/` (also gitignored).
 - `turn.py folder out.png`: film analysis of a recorded transition (frame differences and a contact sheet).
 - `ghost.py prefix`, `barghost.py prefix`: ghost maps from a test photo against its reference.
 - `stripes.py photo`, `stripes2.py`: gray stripe measurements.
+- `still.py ref.jpg test.jpg [x0,y0,x1,y1]`: before trusting a comparison of two photos, checks that the camera
+  and the device did not move and the light did not change, from what lies outside the screen box. Exits 1 if
+  the scene moved.
