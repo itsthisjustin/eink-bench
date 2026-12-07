@@ -99,6 +99,34 @@ agent-eyes has two camera modes, chosen per request with `--mode`:
   `Wait complete: refresh (508 ms)` or `one-pass text AA (444 ms)` give the refresh type
   and its time.
 
+## Measuring from photos
+
+What the gray lab of Witch Reader (a CrossPoint fork, `tools/murphy-gray-lab` in jpirnay/witchhunt-reader) learned
+on its camera stand. The figures come from that stand and its cameras, so check them on this one.
+
+- **Run `still.py` before comparing a photo with its reference.** A ratio map cannot tell ghost from a camera that
+  moved by a pixel. A freshly set-up camera mount there slid 2 camera pixels over about ten minutes, then held:
+  after touching the camera or the device, wait before taking the reference.
+- **Automatic exposure follows the screen.** On a webcam that kept exposing automatically, a black panel lit the
+  whole scene a fifth brighter than a white one. A dark test photo and a white reference then differ everywhere.
+  agent-eyes sets only the format and frame rate, so exposure, white balance and focus stay automatic. Lock them
+  if the camera allows it. If not, correct each photo through something in it that does not change: `still.py`
+  reports the light outside the screen, and a printed gray-step card beside the device lets each photo be mapped
+  through its own card (use only the steps that are not clipped).
+- **Autofocus moves the picture.** Text on screen set a webcam's autofocus hunting, which shifted the scene between
+  shots. Turn it off, or measure levels on a blank screen.
+- **A glossy front mirrors the room.** On an X4, the desk reflected in the screen lit its lower third about 40 %
+  above mid-panel. Sun through a window raised the light fivefold in minutes, and a black page then read 165
+  instead of 24 out of 255. Shade the stand, photograph a uniform screen once to see where the glare sits, and keep
+  measuring boxes out of it.
+- **Compare back to back.** Room light drifts over minutes. Take the reference right before or after the test
+  photo, and compare variants within one run rather than across runs.
+- **The screen may repaint on its own.** A reader with a clock or battery percentage on screen redraws when either
+  changes: once about 50 s after a test draw, while charging. Photograph right after the draw, and run long watches
+  from a screen without them.
+- **Average a few frames for levels.** Per-pixel noise between two stills of an unchanged scene was 0.4 levels on
+  one camera and up to 2.7 on another.
+
 ## Pitfalls
 
 - zsh doesn't word-split `set -- $var`. Loops that rely on it send empty or garbled
