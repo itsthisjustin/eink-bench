@@ -91,8 +91,10 @@ agent-eyes has two camera modes, chosen per request with `--mode`:
 - **`fbshot_x4.py`** dumps the framebuffer (800x480, 1 bpp, rotated 270 to portrait). It is
   pixel-exact, which makes it good for font comparisons. It only holds the black-and-white
   plane, so it can't show anti-aliased grays or ghosts. Use photos for those.
-- **Films** (`film.sh`) show transitions frame by frame. `turn.py` builds a contact sheet.
-  Brightness of the screen region per frame shows a flash as a sharp dip.
+- **Films** (`film.sh`) show transitions frame by frame. `turn.py` times the change and builds a contact sheet.
+  Its "progress" is how far each frame has gone from the old picture to the new one, so a faint change in a dim
+  frame still times cleanly; a flash shows as a mean below (or above) both ends and a large residual. Read the
+  "left out" lines: if it measured something other than the screen, give `--box`.
 - To compare two builds, apply the same contrast stretch to both photos. Per-image
   auto-contrast exaggerates or hides residue.
 - The serial log is the best record of what the device actually did. Lines like
