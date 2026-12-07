@@ -24,8 +24,10 @@ agent-eyes session and all photos go in `sess/` (also gitignored).
 
 ## Capture
 
-- `fbshot_x4.py out.png`: X4 Pro / X4C framebuffer (800x480, 1 bpp) as an upright PNG.
-- `fbshot.py out.png`: Metalio Plus framebuffer (1216x684).
+- `fbshot.py out.png [WxH] [degrees]`: the framebuffer (1 bpp) as an upright PNG. The size comes from the reply
+  where the firmware sends it (Witch Reader), else from the byte count (X4 Pro / X4C 800x480, Metalio Plus 1216x684),
+  else from `WxH`. Turned 270 degrees by default.
+- `fbshot_x4.py out.png`: the same for the X4 Pro / X4C, kept for existing scripts.
 - `film.sh name COMMAND [seconds]`: film a transition in motion mode (1080p, 30 fps) to `sess/<name>/`.
 - `eye.py`: single agent-eyes request (serial plus a frame).
 
