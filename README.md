@@ -32,6 +32,8 @@ agent-eyes session and all photos go in `sess/` (also gitignored).
 ## Test sequences
 
 - `buildup.sh name N`: from Home, open the book (clean refresh), turn N pages, photograph. For gray buildup.
+- `settingsghost.sh name`: X4 Pro / X4C: Home, then Settings; photographs the dithered selection row for ghosts of the Home title.
+- `abghost.sh name`: same 25 pages each run (back 25, then forward 25); crops the blank area of the last page next to a clean reopen. Compare builds.
 - `booktest.sh prefix`: open the book, go back, photograph Home, then a ghost-free reference.
 - `ghosttest.sh prefix`: Plus boot ghost: Home after boot, then a ghost-free reference.
 - `menunav.sh prefix`: Plus: boot, open the book, reader panel, Text, Font row, with a photo after each.
