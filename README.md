@@ -24,8 +24,10 @@ agent-eyes session and all photos go in `sess/` (also gitignored).
 
 ## Capture
 
-- `fbshot_x4.py out.png`: X4 Pro / X4C framebuffer (800x480, 1 bpp) as an upright PNG.
-- `fbshot.py out.png`: Metalio Plus framebuffer (1216x684).
+- `fbshot.py out.png [WxH] [degrees]`: the framebuffer (1 bpp) as an upright PNG. The size comes from the reply
+  where the firmware sends it (Witch Reader), else from the byte count (X4 Pro / X4C 800x480, Metalio Plus 1216x684),
+  else from `WxH`. Turned 270 degrees by default.
+- `fbshot_x4.py out.png`: the same for the X4 Pro / X4C, kept for existing scripts.
 - `film.sh name COMMAND [seconds]`: film a transition in motion mode (1080p, 30 fps) to `sess/<name>/`.
 - `eye.py`: single agent-eyes request (serial plus a frame).
 
@@ -42,6 +44,13 @@ agent-eyes session and all photos go in `sess/` (also gitignored).
 
 ## Analysis
 
-- `turn.py folder out.png`: film analysis of a recorded transition (frame differences and a contact sheet).
+- `turn.py folder out.png [--box x0,y0,x1,y1]`: film analysis of a recorded transition: when the screen started and
+  stopped changing, when the change was 10, 50 and 90 % done, how far it flashed darker or lighter than both ends,
+  and a contact sheet with one contrast stretch for every tile. It finds the screen itself, as the block of changed
+  pixels whose change came in one burst (a hand beside the device spreads its change over the film), so framing
+  and zoom do not matter, and sets its thresholds from the noise in the settled last frames.
 - `ghost.py prefix`, `barghost.py prefix`: ghost maps from a test photo against its reference.
 - `stripes.py photo`, `stripes2.py`: gray stripe measurements.
+- `still.py ref.jpg test.jpg [x0,y0,x1,y1]`: before trusting a comparison of two photos, checks that the camera
+  and the device did not move and the light did not change, from what lies outside the screen box. Exits 1 if
+  the scene moved.
